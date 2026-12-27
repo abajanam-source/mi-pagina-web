@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERGUARD | Acceso seguro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #050b19, #102650, #071326);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 20px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 30px;
+    background: rgba(15, 30, 60, 0.92);
+    border: 1px solid #244b82;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 120, 255, 0.2);
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #43b5ff;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.subtitulo {
+    color: #b7c9df;
+    margin: 15px 0 30px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    color: #d7e8ff;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #32649d;
+    border-radius: 10px;
+    background: #07162d;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #43b5ff;
+    box-shadow: 0 0 10px #168bdf;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #0877d5, #27b5ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #0877d5;
+}
+
+#mensaje {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pie {
+    margin-top: 30px;
+    color: #829ab8;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="logo">🛡️</div>
+
+    <h1>CYBERGUARD</h1>
+
+    <p class="subtitulo">
+        Tu seguridad digital comienza aquí.
+        Escribe una contraseña segura para acceder
+        a nuestro proyecto proinspira.
+    </p>
+
+    <form id="formulario">
+
+        <label for="password">Contraseña segura:</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Escribe tu contraseña"
+            required
+        >
+
+        <button type="submit">
+            INGRESAR
+        </button>
+
+    </form>
+
+    <p id="mensaje"></p>
+
+    <div class="pie">
+        CYBERGUARD © 2026 | Seguridad Digital
+    </div>
+
+</div>
+
+<script>
+const formulario = document.getElementById("formulario");
+const password = document.getElementById("password");
+const mensaje = document.getElementById("mensaje");
+
+formulario.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const clave = password.value;
+
+    const tieneLongitud = clave.length >= 12;
+    const tieneMayuscula = /[A-Z]/.test(clave);
+    const tieneMinuscula = /[a-z]/.test(clave);
+    const tieneNumero = /[0-9]/.test(clave);
+    const tieneSimbolo = /[^A-Za-z0-9]/.test(clave);
+
+    if (
+        tieneLongitud &&
+        tieneMayuscula &&
+        tieneMinuscula &&
+        tieneNumero &&
+        tieneSimbolo
+    ) {
+
+        sessionStorage.setItem("accesoCyberguard", "permitido");
+
+        mensaje.style.color = "#35e69b";
+        mensaje.textContent = "¡Contraseña segura! Ingresando...";
+
+        setTimeout(function() {
+            window.location.href = "panel.html";
+        }, 1000);
+
+    } else {
+
+        mensaje.style.color = "#ff7777";
+        mensaje.textContent =
+        "Tu contraseña debe tener mínimo 12 caracteres, una mayúscula, una minúscula, un número y un símbolo.";
+
+    }
+
+});
+</script>
+
+</body>
+</html>

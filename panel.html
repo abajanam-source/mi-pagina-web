@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERGUARD | Seguridad Digital</title>
+
+<script>
+if (sessionStorage.getItem("accesoCyberguard") !== "permitido") {
+    window.location.replace("index.html");
+}
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071426;
+    color: white;
+}
+
+/* NAVEGACIÓN */
+
+header {
+    background: rgba(8, 24, 47, 0.97);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #176ca9;
+}
+
+.logo {
+    color: #40baff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #40baff;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 80px 9%;
+    background:
+    linear-gradient(90deg, rgba(4,14,30,.97), rgba(5,24,48,.65)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.etiqueta {
+    color: #40baff;
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 20px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: #40baff;
+}
+
+.hero p {
+    color: #c5d8ec;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 27px;
+    background: linear-gradient(90deg, #087bd1, #35bdff);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.boton:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #168bdf;
+}
+
+.hero-icon {
+    font-size: 150px;
+    filter: drop-shadow(0 0 30px #168bdf);
+    animation: flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* GENERAL */
+
+.seccion {
+    padding: 85px 8%;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.titulo span {
+    color: #40baff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.titulo h2 {
+    font-size: 35px;
+    margin-top: 12px;
+}
+
+.titulo p {
+    color: #aebfd2;
+    margin-top: 12px;
+}
+
+/* ESTADÍSTICAS */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: -40px;
+    position: relative;
+    padding: 0 8%;
+}
+
+.stat {
+    background: #102744;
+    border: 1px solid #20517d;
+    border-radius: 13px;
+    padding: 28px 15px;
+    text-align: center;
+}
+
+.stat h3 {
+    font-size: 30px;
+    color: #40baff;
+}
+
+.stat p {
+    color: #b9cce0;
+    margin-top: 8px;
+}
+
+/* TARJETAS */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+}
+
+.tarjeta {
+    background: #10243e;
+    border: 1px solid #1e466b;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    border-color: #40baff;
+    box-shadow: 0 10px 30px rgba(0,140,255,.15);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-contenido {
+    padding: 25px;
+}
+
+.tarjeta h3 {
+    color: #40baff;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.tarjeta p {
+    color: #bdcde0;
+    line-height: 1.7;
+}
+
+/* SECCIÓN ESPECIAL */
+
+.especial {
+    background: linear-gradient(135deg, #0c2444, #071426);
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.especial img {
+    width: 48%;
+    max-height: 370px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid #23689d;
+}
+
+.especial-texto {
+    flex: 1;
+}
+
+.especial-texto h2 {
+    font-size: 32px;
+    color: #40baff;
+    margin-bottom: 20px;
+}
+
+.especial-texto p {
+    color: #c1d2e5;
+    line-height: 1.9;
+}
+
+/* CONSEJOS */
+
+.consejos {
+    background: #0b1b30;
+}
+
+.lista {
+    max-width: 850px;
+    margin: auto;
+}
+
+.consejo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #122b49;
+    border-left: 4px solid #40baff;
+    border-radius: 9px;
+}
+
+.consejo .icono {
+    font-size: 30px;
+}
+
+.consejo p {
+    color: #c8d8e9;
+    line-height: 1.6;
+}
+
+/* PROYECTO */
+
+.proyecto {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.proyecto p {
+    color: #c1d2e5;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.proyecto img {
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-top: 35px;
+    border: 1px solid #23689d;
+}
+
+/* FOOTER */
+
+footer {
+    background: #030b16;
+    padding: 35px 8%;
+    text-align: center;
+    border-top: 1px solid #19456d;
+}
+
+footer h3 {
+    color: #40baff;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #829bb5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.salir {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #087bd1;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.salir:hover {
+    background: #159eea;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-icon {
+        font-size: 100px;
+    }
+
+    .especial {
+        flex-direction: column;
+    }
+
+    .especial img {
+        width: 100%;
+    }
+
+    .titulo h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ CYBERGUARD</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#amenazas">Amenazas</a>
+        <a href="#proteccion">Protección</a>
+        <a href="#proyecto">Proyecto</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-text">
+
+        <span class="etiqueta">SEGURIDAD DIGITAL INTELIGENTE</span>
+
+        <h1>
+            PROTEGE TU MUNDO <span>DIGITAL</span>
+        </h1>
+
+        <p>
+            Bienvenido a CYBERGUARD, una plataforma educativa
+            diseñada para promover el uso de contraseñas seguras,
+            prevenir riesgos informáticos y fortalecer la
+            protección de tu información personal.
+        </p>
+
+        <a href="#funciones" class="boton">
+            DESCUBRIR PLATAFORMA →
+        </a>
+
+    </div>
+
+    <div class="hero-icon">🛡️</div>
+
+</section>
+
+<!-- ESTADÍSTICAS INFORMATIVAS -->
+
+<div class="estadisticas">
+
+    <div class="stat">
+        <h3>01</h3>
+        <p>Seguridad digital</p>
+    </div>
+
+    <div class="stat">
+        <h3>02</h3>
+        <p>Protección de datos</p>
+    </div>
+
+    <div class="stat">
+        <h3>03</h3>
+        <p>Prevención de riesgos</p>
+    </div>
+
+    <div class="stat">
+        <h3>04</h3>
+        <p>Educación tecnológica</p>
+    </div>
+
+</div>
+
+<!-- FUNCIONES -->
+
+<section class="seccion" id="funciones">
+
+    <div class="titulo">
+        <span>¿QUÉ OFRECEMOS?</span>
+        <h2>Funciones de CYBERGUARD</h2>
+        <p>Herramientas y conocimientos para mejorar tu seguridad.</p>
+    </div>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <img src="1.jpg" alt="Seguridad digital">
+            <div class="tarjeta-contenido">
+                <h3>Contraseñas seguras</h3>
+                <p>
+                    Conoce cómo crear contraseñas largas,
+                    únicas y difíciles de adivinar.
+                </p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="2.jpg" alt="Tecnología informática">
+            <div class="tarjeta-contenido">
+                <h3>Protección tecnológica</h3>
+                <p>
+                    Aprende la importancia de mantener
+                    tus dispositivos protegidos y actualizados.
+                </p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=85" alt="Ciberseguridad">
+            <div class="tarjeta-contenido">
+                <h3>Educación digital</h3>
+                <p>
+                    Identifica posibles riesgos y aprende
+                    buenas prácticas de ciberseguridad.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AMENAZAS -->
+
+<section class="seccion" id="amenazas">
+
+    <div class="titulo">
+        <span>CONOCE LOS PELIGROS</span>
+        <h2>Amenazas informáticas</h2>
+        <p>Identificar los riesgos es el primer paso para prevenirlos.</p>
+    </div>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=85" alt="Phishing y mensajes digitales">
+            <div class="tarjeta-contenido">
+                <h3>🎣 Phishing</h3>
+                <p>
+                    Engaños mediante correos, mensajes o páginas
+                    falsas que buscan obtener información personal.
+                </p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=800&q=85" alt="Dispositivo tecnológico">
+            <div class="tarjeta-contenido">
+                <h3>🦠 Malware</h3>
+                <p>
+                    Programas maliciosos que pueden afectar
+                    dispositivos, archivos y sistemas informáticos.
+                </p>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=85" alt="Código informático">
+            <div class="tarjeta-contenido">
+                <h3>🔑 Robo de credenciales</h3>
+                <p>
+                    Obtención no autorizada de nombres de usuario,
+                    contraseñas y otros datos de acceso.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECCIÓN ESPECIAL -->
+
+<section class="seccion especial">
+
+    <img
+    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85"
+    alt="Personas trabajando con tecnología">
+
+    <div class="especial-texto">
+
+        <h2>La seguridad comienza contigo</h2>
+
+        <p>
+            En el mundo digital, proteger nuestros datos es
+            fundamental. Una contraseña segura, la precaución
+            al navegar y el conocimiento de las amenazas
+            informáticas ayudan a reducir los riesgos.
+        </p>
+
+        <br>
+
+        <p>
+            CYBERGUARD busca fomentar una cultura de prevención
+            y responsabilidad en el uso de Internet.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONSEJOS -->
+
+<section class="seccion consejos" id="proteccion">
+
+    <div class="titulo">
+        <span>MANTENTE PROTEGIDO</span>
+        <h2>Consejos de ciberseguridad</h2>
+        <p>Pequeñas acciones que ayudan a proteger tu información.</p>
+    </div>
+
+    <div class="lista">
+
+        <div class="consejo">
+            <div class="icono">🔐</div>
+            <p><strong>Contraseñas únicas:</strong> utiliza una contraseña diferente para cada cuenta.</p>
+        </div>
+
+        <div class="consejo">
+            <div class="icono">📱</div>
+            <p><strong>Verificación en dos pasos:</strong> activa una capa adicional de seguridad.</p>
+        </div>
+
+        <div class="consejo">
+            <div class="icono">🚫</div>
+            <p><strong>Enlaces sospechosos:</strong> evita abrir enlaces de remitentes desconocidos.</p>
+        </div>
+
+        <div class="consejo">
+            <div class="icono">🔄</div>
+            <p><strong>Actualizaciones:</strong> mantén actualizados tus dispositivos y aplicaciones.</p>
+        </div>
+
+        <div class="consejo">
+            <div class="icono">🔒</div>
+            <p><strong>Privacidad:</strong> no compartas información personal ni contraseñas.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROYECTO -->
+
+<section class="seccion" id="proyecto">
+
+    <div class="titulo">
+        <span>ACERCA DE NOSOTROS</span>
+        <h2>Sobre el proyecto CYBERGUARD</h2>
+    </div>
+
+    <div class="proyecto">
+
+        <p>
+            El objetivo de este proyecto es desarrollar una
+            plataforma web que permita promover la creación
+            de contraseñas seguras y la prevención de riesgos
+            relacionados con los ciberataques.
+        </p>
+
+        <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85"
+        alt="Desarrollo de una plataforma web">
+
+    </div>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <h3>🛡️ CYBERGUARD</h3>
+
+    <p>
+        Seguridad Digital Inteligente<br>
+        Plataforma educativa de prevención informática.<br>
+        © 2026 CYBERGUARD - Todos los derechos reservados.
+    </p>
+
+    <button class="salir" onclick="cerrarSesion()">
+        CERRAR SESIÓN
+    </button>
+
+</footer>
+
+<script>
+function cerrarSesion() {
+    sessionStorage.removeItem("accesoCyberguard");
+    window.location.replace("index.html");
+}
+</script>
+
+</body>
+</html>
